@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Purviews — Purvi Watwani</title>
-<meta name="description" content="Purvi's little corner of the internet: journals, travel photos, reads, quotes and side quests."/>
+<meta name="description" content="Purvi's little corner of the internet: journals, travel photos, reads, little games and side quests."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
@@ -38,16 +38,12 @@ color:var(--fg);font-family:var(--sans);font-weight:300;transition:background .4
 a{color:inherit}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 40px;flex:1;display:flex;flex-direction:column}
 .titlebar,.tagline{display:none}
-
-/* top bar */
 .top{display:flex;align-items:center;justify-content:flex-end;padding:28px 0}
 .logo{font-family:var(--serif);font-size:24px;letter-spacing:.06em}
 .top-right{display:flex;gap:14px;align-items:center}
 .pill{font:400 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border:1px solid var(--line);
 border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;text-decoration:none;transition:.2s}
 .pill:hover{color:var(--fg);border-color:var(--accent)}
-
-/* hero */
 main{flex:1;display:flex;align-items:center}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center;padding:24px 0 56px}
 .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
@@ -59,8 +55,6 @@ h1 em{font-style:italic;color:var(--accent)}
 text-decoration:none;color:var(--muted);padding:9px 16px;border:1px solid var(--line);border-radius:99px;transition:.2s}
 .socials a:hover{color:var(--fg);border-color:var(--accent);transform:translateY(-1px)}
 .socials svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-/* tiles */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 18px 20px;min-height:176px;
 display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;font:inherit;color:inherit;
@@ -72,10 +66,7 @@ cursor:pointer;box-shadow:0 2px 10px var(--shadow);transition:transform .2s,box-
 .tile b{display:block;font:400 21px var(--serif);margin-bottom:3px}
 .tile small{font-size:11.5px;color:var(--muted);line-height:1.4}
 .tile .dot{position:absolute;top:16px;right:16px;width:9px;height:9px;border-radius:50%;background:#d95b3a}
-
 footer{padding:26px 0 34px;font-size:11px;letter-spacing:.08em;color:var(--subtle);display:flex;justify-content:space-between;border-top:1px solid var(--line)}
-
-/* drawer */
 .overlay{position:fixed;inset:0;z-index:50;background:var(--overlay);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.open{opacity:1;pointer-events:auto}
 .drawer{position:absolute;top:0;right:0;height:100%;width:min(640px,100%);background:var(--bg);overflow-y:auto;
@@ -136,7 +127,38 @@ textarea.field{min-height:110px;resize:none}
 .small-btn{margin-top:10px;font:400 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--muted);cursor:pointer}
 .card:hover .small-btn{border-color:var(--accent);color:var(--accent)}
 
-/* responsive */
+/* small sudoku */
+.sudoku-wrap{max-width:360px}
+.sudoku-board{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--muted);border-radius:8px;overflow:hidden;background:var(--card);margin:18px 0}
+.sdk-cell{width:100%;aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:400 22px var(--serif);text-align:center;outline:none;min-width:0}
+.sdk-cell:nth-child(4n){border-right:0}
+.sdk-cell:nth-child(n+13){border-bottom:0}
+.sdk-cell:nth-child(2),.sdk-cell:nth-child(6),.sdk-cell:nth-child(10),.sdk-cell:nth-child(14){border-right:2px solid var(--muted)}
+.sdk-cell:nth-child(n+5):nth-child(-n+8){border-bottom:2px solid var(--muted)}
+.sdk-cell:focus{background:var(--bg2)}
+.sdk-cell.given{font-weight:500;color:var(--accent);background:var(--bg2)}
+.sdk-cell.correct{background:#dcebd8;color:#315d36}
+.sdk-cell.incorrect{background:#f6d6d1;color:#963c2d}
+.sdk-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sdk-message{font-size:12px;color:var(--muted);min-height:22px;margin-top:12px}
+.sdk-note{font-size:12px;color:var(--subtle);line-height:1.7;margin-top:14px}
+
+/* floating music button and compact player */
+.music-fab{position:fixed;right:26px;bottom:24px;z-index:40;width:48px;height:48px;border-radius:50%;
+border:1px solid var(--line);background:var(--card);color:var(--fg);box-shadow:0 5px 20px var(--shadow);
+font:400 25px var(--serif);cursor:pointer;transition:transform .2s,border-color .2s}
+.music-fab:hover{transform:translateY(-3px);border-color:var(--accent)}
+.music-panel{display:none;position:fixed;right:26px;bottom:82px;z-index:41;width:min(340px,calc(100vw - 32px));
+padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px var(--shadow)}
+.music-panel.open{display:block}
+.music-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.music-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.music-close{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
+.music-track{font:400 18px var(--serif);margin-bottom:3px}
+.music-artist{font-size:11px;color:var(--muted);margin-bottom:12px}
+.music-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:9px;background:#171717}
+.music-help{font-size:10px;line-height:1.5;color:var(--subtle);margin-top:9px}
+
 @media (max-width:1060px){
  .hero{grid-template-columns:1fr;gap:44px;padding-top:8px}
  .lede{max-width:560px}
@@ -151,8 +173,6 @@ textarea.field{min-height:110px;resize:none}
  footer{flex-direction:column;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* ===== PHONE: the original "little browser window" look ===== */
 @media (max-width:700px){
  html:not(.dark){--bg:#edeae2;--window:#f5f2eb;--card:#faf8f3;--line:#ddd9ce;--fg:#2c2a26;--muted:#7a7670;--subtle:#b0ac9f;--accent:#8a7a5a;--shadow:rgba(0,0,0,.06)}
  html.dark{--card:#2c2a26}
@@ -194,6 +214,8 @@ textarea.field{min-height:110px;resize:none}
  .p-title{font-size:30px}
  .cards{grid-template-columns:1fr}
  .gallery-grid{grid-template-columns:1fr}
+ .music-fab{right:18px;bottom:18px;width:46px;height:46px}
+ .music-panel{right:16px;bottom:74px}
 }
 </style>
 </head>
@@ -201,16 +223,14 @@ textarea.field{min-height:110px;resize:none}
 <div class="wrap">
  <div class="titlebar"><div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="urlbar">purviews.com</div><button class="mode-btn js-mode" onclick="toggleDark()">◐ dark</button></div>
  <header class="top">
-    <div class="top-right">
+  <div class="top-right">
    <button class="pill" onclick="openPanel('note')">Say hello</button>
    <button class="pill js-mode" onclick="toggleDark()">◐ Dark</button>
   </div>
  </header>
-
  <main>
   <section class="hero">
    <div>
-   
     <h1>pur<em>views</em></h1>
     <p class="tagline">welcome to my little corner of the internet</p>
     <p class="lede">A little corner of the internet for journals, travels, favourite reads and whatever side quest I'm on this week.</p>
@@ -221,7 +241,6 @@ textarea.field{min-height:110px;resize:none}
      <a href="https://www.youtube.com/@meetpurvi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube</a>
     </div>
    </div>
-
    <nav class="grid" aria-label="Sections">
     <button class="tile" onclick="openPanel('about')"><span class="ic ic-me"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8ddd0" stroke="#c9bfb0" stroke-width="1"/><ellipse cx="32" cy="57" rx="20" ry="10" fill="#a87d6a"/><ellipse cx="32" cy="51" rx="10" ry="5" fill="#c49070"/><rect x="26" y="40" width="12" height="10" rx="4" fill="#d4a882"/><ellipse cx="32" cy="18" rx="13" ry="8" fill="#5c3d28"/><ellipse cx="20" cy="27" rx="5" ry="9" fill="#5c3d28"/><ellipse cx="44" cy="27" rx="5" ry="9" fill="#5c3d28"/><ellipse cx="28" cy="17" rx="4" ry="2" fill="#7a5535" opacity="0.5"/><circle cx="32" cy="28" r="13" fill="#d4a882"/><ellipse cx="27" cy="27" rx="2.5" ry="2.5" fill="#3a2510"/><ellipse cx="37" cy="27" rx="2.5" ry="2.5" fill="#3a2510"/><circle cx="28" cy="26" r="0.8" fill="#fff"/><circle cx="38" cy="26" r="0.8" fill="#fff"/><path d="M24 23.5 Q27 22 30 23.5" stroke="#4a2e14" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M34 23.5 Q37 22 40 23.5" stroke="#4a2e14" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M32 28 Q31 31 29.5 32 Q32 33 34.5 32 Q33 31 32 28" fill="#c4966a"/><path d="M28 35 Q32 38 36 35" stroke="#9a6040" stroke-width="1.2" stroke-linecap="round" fill="none"/><ellipse cx="32" cy="36" rx="3.5" ry="1.5" fill="#c47060" opacity="0.7"/><path d="M52 10 L53 13 L56 14 L53 15 L52 18 L51 15 L48 14 L51 13 Z" fill="#c4a87a"/><path d="M10 14 L10.8 16.2 L13 17 L10.8 17.8 L10 20 L9.2 17.8 L7 17 L9.2 16.2 Z" fill="#c4a87a" opacity="0.7"/><circle cx="55" cy="24" r="1.2" fill="#c4a87a"/><circle cx="9" cy="26" r="0.9" fill="#c4a87a" opacity="0.6"/></svg></span><span><b>About me</b><small>who's behind this</small></span></button>
     <button class="tile" onclick="openPanel('journals')"><span class="ic">📔</span><span><b>Writing</b><small>articles &amp; weeknotes</small></span></button>
@@ -229,12 +248,11 @@ textarea.field{min-height:110px;resize:none}
     <button class="tile" onclick="openPanel('books')"><span class="ic">📚</span><span><b>Reads &amp; movies</b><small>what I'm consuming</small></span></button>
     <button class="tile" onclick="openPanel('shop')"><span class="ic">🛒</span><span><b>Shop</b><small>things seeking new homes</small></span></button>
     <button class="tile" onclick="openPanel('note')"><span class="ic">💬</span><span><b>Leave a word</b><small>I read every one</small></span></button>
-    <button class="tile" onclick="openPanel('quotes')"><span class="ic">💡</span><span><b>Quotes</b><small>words I reach towards</small></span></button>
+    <button class="tile" onclick="openPanel('sudoku')"><span class="ic">🔢</span><span><b>Sudoku</b><small>a little brain break</small></span></button>
     <button class="tile" onclick="openPanel('cool')"><span class="ic">🔭</span><span><b>Things I find cool</b><small>a curated little list</small></span></button>
    </nav>
   </section>
  </main>
-
  <footer><span>© <span id="yr"></span> Purvi Watwani</span><span>made on a whim, still figuring it out</span></footer>
 </div>
 
@@ -245,8 +263,17 @@ textarea.field{min-height:110px;resize:none}
  </aside>
 </div>
 
+<button class="music-fab" id="musicFab" type="button" onclick="toggleMusic()" aria-label="Play Would That I by Hozier" aria-expanded="false" title="Play a little music">♫</button>
+<div class="music-panel" id="musicPanel" aria-hidden="true">
+ <div class="music-head"><span class="music-label">a little soundtrack</span><button class="music-close" onclick="closeMusic()" aria-label="Close music player">×</button></div>
+ <div class="music-track">Would That I</div>
+ <div class="music-artist">Hozier · Wasteland, Baby!</div>
+ <div id="musicFrame"></div>
+ <p class="music-help">Press play in the YouTube player. It stays right here on the page.</p>
+</div>
+
 <script>
-const CONTACT_EMAIL = 'purviwatwani@gmail.com'; 
+const CONTACT_EMAIL = 'purviwatwani@gmail.com';
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* theme */
@@ -256,7 +283,7 @@ function toggleDark(){setTheme(!root.classList.contains('dark'))}
 (function(){let s=null;try{s=localStorage.getItem('theme')}catch(e){}
  setTheme(s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches)})();
 
-/* drawer */
+/* drawer and data */
 const ov=document.getElementById('overlay'),dr=document.getElementById('drawer');
 const DATA={};
 let currentPanel='';
@@ -306,11 +333,76 @@ function openTravelAlbum(id){
  dr.scrollTop=0;ov.classList.add('open');document.body.style.overflow='hidden';
 }
 function closePanel(){currentPanel='';ov.classList.remove('open');document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeMusic()}});
+
 function sendNote(){
  const v=id=>document.getElementById(id).value.trim();
  const body=encodeURIComponent(v('nMsg')+'\n\n— '+(v('nName')||'a visitor')+(v('nMail')?' ('+v('nMail')+')':''));
  location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('A word from purviews')+'&body='+body;
+}
+
+/* 4 x 4 sudoku */
+const sudokuPuzzle=[
+ [1,0,0,4],
+ [0,4,1,0],
+ [0,1,4,0],
+ [4,0,0,1]
+];
+const sudokuSolution=[
+ [1,2,3,4],
+ [3,4,1,2],
+ [2,1,4,3],
+ [4,3,2,1]
+];
+function sudokuHTML(){
+ let cells='';
+ for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+  const value=sudokuPuzzle[r][c],given=!!value;
+  cells+='<input class="sdk-cell'+(given?' given':'')+'" type="text" inputmode="numeric" maxlength="1" aria-label="Row '+(r+1)+', column '+(c+1)+'" data-row="'+r+'" data-col="'+c+'" data-answer="'+sudokuSolution[r][c]+'" '+(given?'value="'+value+'" readonly':'')+' oninput="this.value=this.value.replace(/[^1-4]/g,\'\').slice(0,1);this.classList.remove(\'correct\',\'incorrect\')">';
+ }
+ return '<div class="p-title">Sudoku</div><div class="p-sub">a little brain break</div><p class="p-intro">A tiny 4 × 4 puzzle. Each row, column and little 2 × 2 square needs the numbers 1 to 4.</p><div class="sudoku-wrap"><div class="sudoku-board" id="sudokuBoard">'+cells+'</div><div class="sdk-actions"><button class="btn" onclick="checkSudoku()">Check answers</button><button class="small-btn" onclick="resetSudoku()">Start over</button></div><p class="sdk-message" id="sudokuMessage" aria-live="polite"></p><p class="sdk-note">The darker numbers are already filled in. No rush. ☺</p></div>';
+}
+function checkSudoku(){
+ const cells=[...document.querySelectorAll('#sudokuBoard .sdk-cell')];
+ let complete=true,correct=true;
+ cells.forEach(cell=>{
+  const value=cell.value.trim();
+  if(!value){complete=false;cell.classList.remove('correct','incorrect');return}
+  const ok=value===cell.dataset.answer;
+  cell.classList.toggle('correct',ok&&!cell.classList.contains('given'));
+  cell.classList.toggle('incorrect',!ok);
+  if(!ok)correct=false;
+ });
+ const msg=document.getElementById('sudokuMessage');
+ if(!complete)msg.textContent='A few squares are still waiting for a number.';
+ else if(correct)msg.textContent='Lovely. You solved it! ✨';
+ else msg.textContent='Not quite yet. Have another look at the highlighted squares.';
+}
+function resetSudoku(){
+ document.querySelectorAll('#sudokuBoard .sdk-cell:not(.given)').forEach(cell=>{cell.value='';cell.classList.remove('correct','incorrect')});
+ document.getElementById('sudokuMessage').textContent='Fresh start. You’ve got this.';
+}
+
+/* music: official Hozier YouTube audio, embedded on this page */
+const YOUTUBE_VIDEO_ID='fsu5ZZwzFyk';
+function toggleMusic(){
+ const panel=document.getElementById('musicPanel');
+ const fab=document.getElementById('musicFab');
+ const opening=!panel.classList.contains('open');
+ panel.classList.toggle('open',opening);
+ panel.setAttribute('aria-hidden',String(!opening));
+ fab.setAttribute('aria-expanded',String(opening));
+ if(opening){
+  document.getElementById('musicFrame').innerHTML='<iframe class="music-frame" src="https://www.youtube-nocookie.com/embed/'+YOUTUBE_VIDEO_ID+'?autoplay=1&playsinline=1&rel=0" title="Hozier — Would That I" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+ }else{
+  document.getElementById('musicFrame').innerHTML='';
+ }
+}
+function closeMusic(){
+ document.getElementById('musicPanel').classList.remove('open');
+ document.getElementById('musicPanel').setAttribute('aria-hidden','true');
+ document.getElementById('musicFab').setAttribute('aria-expanded','false');
+ document.getElementById('musicFrame').innerHTML='';
 }
 
 const panels={
@@ -323,13 +415,11 @@ about:`
 <div class="label">Open to</div>
 <p class="p-text">collaborations, interesting work, and random side quests.</p>
 <p class="p-text"><a href="https://in.linkedin.com/in/purvi-w-aa2788135" target="_blank" rel="noopener" style="color:var(--accent)">Find me on LinkedIn →</a></p>`,
-
 journals:`
 <div class="p-title">Writing</div><div class="p-sub">articles &amp; weeknotes</div>
 <p class="p-intro">Thoughts, letting them flow.</p>
 <p class="p-text">My articles and weeknotes live on Substack.</p>
 <div class="links"><a href="https://purview23.substack.com" target="_blank" rel="noopener">Read on Substack →</a></div>`,
-
 books:`
 <div class="p-title">Reads &amp; movies</div><div class="p-sub">what I'm consuming</div>
 <div class="label" style="margin-top:0">Currently reading</div>
@@ -341,7 +431,6 @@ books:`
 <div class="book"><div class="spine" style="background:#7a6a55"></div><div><div class="t">Aftersun</div><div class="a">Charlotte Wells · 2022</div><div class="stars">★★★★★</div></div></div>
 <div class="book"><div class="spine" style="background:#657a8a"></div><div><div class="t">All of Us Strangers</div><div class="a">Andrew Haigh · 2023</div><div class="stars">★★★★</div></div></div>
 <div class="book"><div class="spine" style="background:#8a7565"></div><div><div class="t">Before Sunrise</div><div class="a">Richard Linklater · 1995</div><div class="stars">★★★★★</div></div></div>`,
-
 shop:`
 <div class="p-title">Shop</div><div class="p-sub">things looking for a new home</div>
 <p class="p-intro">Help me find a home for them.</p>
@@ -351,7 +440,6 @@ shop:`
 </div>
 <br>
 <a class="small-btn" href="https://rzp.io/rzp/froggyfinds" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">visit my painting shop →</a>`,
-
 note:`
 <div class="p-title">Leave a word</div><div class="p-sub">I read every one</div>
 <p class="p-intro">Whether it's about the shop, a climb, a run, a collab, or just a hello, I'm here.</p>
@@ -360,15 +448,7 @@ note:`
 <textarea class="field" id="nMsg" placeholder="What's on your mind?"></textarea>
 <p class="p-text" style="font-size:12.5px">Open to: shopping inquiries · 7am modelling · Sunday climbing · running buddies · painting together · park reading dates · business analyst work · collaborations · anything in between.</p>
 <button class="btn" onclick="sendNote()">Send →</button>`,
-
-quotes:`
-<div class="p-title">Quotes I reach towards</div><div class="p-sub">words that stayed</div>
-<div class="quote"><p>“Not all those who wander are lost.”</p><span>— J.R.R. Tolkien</span></div>
-<div class="quote"><p>“The most courageous act is still to think for yourself. Aloud.”</p><span>— Coco Chanel</span></div>
-<div class="quote"><p>“I am not afraid of storms, for I am learning how to sail my ship.”</p><span>— Louisa May Alcott</span></div>
-<div class="quote"><p>“Keep some room in your heart for the unimaginable.”</p><span>— Mary Oliver</span></div>
-<div class="quote"><p>“She was not lost — she was becoming.”</p><span>— Ijeoma Umebinyuo</span></div>`,
-
+sudoku:sudokuHTML(),
 cool:`
 <div class="p-title">Things I find cool</div><div class="p-sub">a curated little list</div>
 <p class="p-intro">Tools, ideas, places, and things I keep returning to.</p>
