@@ -127,37 +127,31 @@ textarea.field{min-height:110px;resize:none}
 .small-btn{margin-top:10px;font:400 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--muted);cursor:pointer}
 .card:hover .small-btn{border-color:var(--accent);color:var(--accent)}
 
-/* small sudoku */
-.sudoku-wrap{max-width:360px}
-.sudoku-board{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--muted);border-radius:8px;overflow:hidden;background:var(--card);margin:18px 0}
-.sdk-cell{width:100%;aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:400 22px var(--serif);text-align:center;outline:none;min-width:0}
-.sdk-cell:nth-child(4n){border-right:0}
-.sdk-cell:nth-child(n+13){border-bottom:0}
-.sdk-cell:nth-child(2),.sdk-cell:nth-child(6),.sdk-cell:nth-child(10),.sdk-cell:nth-child(14){border-right:2px solid var(--muted)}
-.sdk-cell:nth-child(n+5):nth-child(-n+8){border-bottom:2px solid var(--muted)}
-.sdk-cell:focus{background:var(--bg2)}
-.sdk-cell.given{font-weight:500;color:var(--accent);background:var(--bg2)}
+/* classic 9 x 9 sudoku */
+.sudoku-wrap{max-width:520px;width:100%}
+.sudoku-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:2px solid var(--muted);background:var(--card);margin:18px 0 14px;aspect-ratio:1;width:100%;}
+.sdk-cell{appearance:none;width:100%;min-width:0;aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--fg);font:400 clamp(13px,2.6vw,21px) var(--sans);text-align:center;padding:0;outline:none;}
+.sdk-cell:nth-child(9n){border-right:0}
+.sdk-cell:nth-child(n+73){border-bottom:0}
+.sdk-cell:nth-child(3n){border-right:2px solid var(--muted)}
+.sdk-cell:nth-child(9n){border-right:0}
+.sdk-cell:nth-child(n+19):nth-child(-n+27),.sdk-cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--muted)}
+.sdk-cell:focus,.sdk-cell.selected{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--accent)}
+.sdk-cell.given{font-weight:600;color:var(--accent);background:var(--bg2)}
+.sdk-cell.same{background:var(--bg2)}
+.sdk-cell.conflict,.sdk-cell.incorrect{background:#f6d6d1;color:#963c2d}
 .sdk-cell.correct{background:#dcebd8;color:#315d36}
-.sdk-cell.incorrect{background:#f6d6d1;color:#963c2d}
-.sdk-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sdk-message{font-size:12px;color:var(--muted);min-height:22px;margin-top:12px}
-.sdk-note{font-size:12px;color:var(--subtle);line-height:1.7;margin-top:14px}
-
-/* floating music button and compact player */
-.music-fab{position:fixed;right:26px;bottom:24px;z-index:40;width:48px;height:48px;border-radius:50%;
-border:1px solid var(--line);background:var(--card);color:var(--fg);box-shadow:0 5px 20px var(--shadow);
-font:400 25px var(--serif);cursor:pointer;transition:transform .2s,border-color .2s}
-.music-fab:hover{transform:translateY(-3px);border-color:var(--accent)}
-.music-panel{display:none;position:fixed;right:26px;bottom:82px;z-index:41;width:min(340px,calc(100vw - 32px));
-padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px var(--shadow)}
-.music-panel.open{display:block}
-.music-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.music-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.music-close{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
-.music-track{font:400 18px var(--serif);margin-bottom:3px}
-.music-artist{font-size:11px;color:var(--muted);margin-bottom:12px}
-.music-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:9px;background:#171717}
-.music-help{font-size:10px;line-height:1.5;color:var(--subtle);margin-top:9px}
+.sdk-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.sdk-tools button{font:400 11px var(--sans);padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--fg);cursor:pointer}
+.sdk-tools button.active{background:var(--fg);color:var(--bg)}
+.sdk-numbers{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:12px 0}
+.sdk-numbers button{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);font:500 17px var(--sans);cursor:pointer}
+.sdk-numbers button:hover{border-color:var(--accent);background:var(--bg2)}
+.sdk-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.sdk-message{font-size:12px;color:var(--muted);min-height:22px;margin-top:12px;line-height:1.6}
+.sdk-note{font-size:11px;color:var(--subtle);line-height:1.7;margin-top:10px}
+.sdk-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sdk-topline select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:7px 10px;font:11px var(--sans)}
 
 @media (max-width:1060px){
  .hero{grid-template-columns:1fr;gap:44px;padding-top:8px}
@@ -214,8 +208,6 @@ padding:14px;background:var(--card);border:1px solid var(--line);border-radius:1
  .p-title{font-size:30px}
  .cards{grid-template-columns:1fr}
  .gallery-grid{grid-template-columns:1fr}
- .music-fab{right:18px;bottom:18px;width:46px;height:46px}
- .music-panel{right:16px;bottom:74px}
 }
 </style>
 </head>
@@ -263,14 +255,7 @@ padding:14px;background:var(--card);border:1px solid var(--line);border-radius:1
  </aside>
 </div>
 
-<button class="music-fab" id="musicFab" type="button" onclick="toggleMusic()" aria-label="Play Would That I by Hozier" aria-expanded="false" title="Play a little music">♫</button>
-<div class="music-panel" id="musicPanel" aria-hidden="true">
- <div class="music-head"><span class="music-label">a little soundtrack</span><button class="music-close" onclick="closeMusic()" aria-label="Close music player">×</button></div>
- <div class="music-track">Would That I</div>
- <div class="music-artist">Hozier · Wasteland, Baby!</div>
- <div id="musicFrame"></div>
- <p class="music-help">Press play in the YouTube player. It stays right here on the page.</p>
-</div>
+
 
 <script>
 const CONTACT_EMAIL = 'purviwatwani@gmail.com';
@@ -333,7 +318,7 @@ function openTravelAlbum(id){
  dr.scrollTop=0;ov.classList.add('open');document.body.style.overflow='hidden';
 }
 function closePanel(){currentPanel='';ov.classList.remove('open');document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeMusic()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
 
 function sendNote(){
  const v=id=>document.getElementById(id).value.trim();
@@ -341,69 +326,79 @@ function sendNote(){
  location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('A word from purviews')+'&body='+body;
 }
 
-/* 4 x 4 sudoku */
-const sudokuPuzzle=[
- [1,0,0,4],
- [0,4,1,0],
- [0,1,4,0],
- [4,0,0,1]
-];
-const sudokuSolution=[
- [1,2,3,4],
- [3,4,1,2],
- [2,1,4,3],
- [4,3,2,1]
-];
+/* classic 9 x 9 sudoku */
+let sdkPuzzle=[],sdkSolution=[],sdkGivens=[],sdkPencil=Array.from({length:81},()=>[]),sdkSelected=-1,sdkNotes=false,sdkDifficulty='easy';
+function sdkSolvedGrid(){
+ const base=[1,2,3,4,5,6,7,8,9];
+ return Array.from({length:9},(_,r)=>Array.from({length:9},(_,c)=>base[(r*3+Math.floor(r/3)+c)%9]));
+}
+function sdkMakePuzzle(){
+ const solved=sdkSolvedGrid();
+ // Shuffle digits and bands/stacks while preserving a valid Sudoku solution.
+ const digitOrder=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);
+ const map=v=>digitOrder[v-1];
+ sdkSolution=solved.map(row=>row.map(map));
+ const rows=[0,1,2,3,4,5,6,7,8];
+ for(let band=0;band<3;band++){
+  const chunk=rows.slice(band*3,band*3+3).sort(()=>Math.random()-.5);
+  rows.splice(band*3,3,...chunk);
+ }
+ const cols=[0,1,2,3,4,5,6,7,8];
+ for(let stack=0;stack<3;stack++){
+  const chunk=cols.slice(stack*3,stack*3+3).sort(()=>Math.random()-.5);
+  cols.splice(stack*3,3,...chunk);
+ }
+ sdkSolution=rows.map(r=>cols.map(c=>sdkSolution[r][c]));
+ const clues={easy:40,medium:32,hard:26}[sdkDifficulty]||40;
+ const positions=Array.from({length:81},(_,i)=>i).sort(()=>Math.random()-.5);
+ const keep=new Set(positions.slice(0,clues));
+ sdkPuzzle=sdkSolution.map((row,r)=>row.map((v,c)=>keep.has(r*9+c)?v:0));
+ sdkGivens=sdkPuzzle.map(row=>row.map(Boolean));sdkPencil=Array.from({length:81},()=>[]);sdkSelected=-1;
+}
 function sudokuHTML(){
- let cells='';
- for(let r=0;r<4;r++)for(let c=0;c<4;c++){
-  const value=sudokuPuzzle[r][c],given=!!value;
-  cells+='<input class="sdk-cell'+(given?' given':'')+'" type="text" inputmode="numeric" maxlength="1" aria-label="Row '+(r+1)+', column '+(c+1)+'" data-row="'+r+'" data-col="'+c+'" data-answer="'+sudokuSolution[r][c]+'" '+(given?'value="'+value+'" readonly':'')+' oninput="this.value=this.value.replace(/[^1-4]/g,\'\').slice(0,1);this.classList.remove(\'correct\',\'incorrect\')">';
- }
- return '<div class="p-title">Sudoku</div><div class="p-sub">a little brain break</div><p class="p-intro">A tiny 4 × 4 puzzle. Each row, column and little 2 × 2 square needs the numbers 1 to 4.</p><div class="sudoku-wrap"><div class="sudoku-board" id="sudokuBoard">'+cells+'</div><div class="sdk-actions"><button class="btn" onclick="checkSudoku()">Check answers</button><button class="small-btn" onclick="resetSudoku()">Start over</button></div><p class="sdk-message" id="sudokuMessage" aria-live="polite"></p><p class="sdk-note">The darker numbers are already filled in. No rush. ☺</p></div>';
+ sdkDifficulty='easy';sdkMakePuzzle();
+ return '<div class="p-title">Sudoku</div><div class="p-sub">a little brain break</div><p class="p-intro">The classic 9 × 9. Fill every row, column and 3 × 3 box with the numbers 1 to 9, without repeating a number.</p><div class="sudoku-wrap"><div class="sdk-topline"><span class="label">Choose your level</span><select id="sdkDifficulty" onchange="changeSudokuDifficulty(this.value)"><option value="easy" selected>Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div><div class="sudoku-board" id="sudokuBoard" role="group" aria-label="9 by 9 Sudoku puzzle">'+sdkCellsHTML()+'</div><div class="sdk-numbers">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button" onclick="enterSudokuNumber('+n+')" aria-label="Enter '+n+'">'+n+'</button>').join('')+'</div><div class="sdk-tools"><button type="button" id="sdkNotesBtn" onclick="toggleSudokuNotes()">✎ Notes: off</button><button type="button" onclick="eraseSudokuCell()">Erase</button><button type="button" onclick="checkSudoku()">Check mistakes</button></div><div class="sdk-actions"><button class="btn" onclick="newSudoku()">New puzzle</button><button class="small-btn" onclick="resetSudoku()">Restart</button></div><p class="sdk-message" id="sudokuMessage" aria-live="polite">Select an empty square, then choose a number.</p><p class="sdk-note">Tip: use your keyboard numbers too. Notes let you pencil in possibilities.</p></div>';
 }
-function checkSudoku(){
- const cells=[...document.querySelectorAll('#sudokuBoard .sdk-cell')];
- let complete=true,correct=true;
- cells.forEach(cell=>{
-  const value=cell.value.trim();
-  if(!value){complete=false;cell.classList.remove('correct','incorrect');return}
-  const ok=value===cell.dataset.answer;
-  cell.classList.toggle('correct',ok&&!cell.classList.contains('given'));
-  cell.classList.toggle('incorrect',!ok);
-  if(!ok)correct=false;
+function sdkCellsHTML(){
+ let html='';
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+  const v=sdkPuzzle[r][c],i=r*9+c,notes=sdkPencil[i].join('');
+  html+='<button type="button" class="sdk-cell'+(sdkGivens[r][c]?' given':'')+'" data-index="'+i+'" onclick="selectSudokuCell('+i+')" aria-label="Row '+(r+1)+', column '+(c+1)+(v?', '+v:' empty')+'">'+(v|| (notes?'<span style="font-size:8px;color:var(--muted)">'+notes+'</span>':''))+'</button>';
+ }
+ return html;
+}
+function renderSudoku(){
+ const board=document.getElementById('sudokuBoard');if(!board)return;
+ board.innerHTML=sdkCellsHTML();
+ document.querySelectorAll('.sdk-cell').forEach((cell,i)=>{
+  const r=Math.floor(i/9),c=i%9,v=sdkPuzzle[r][c];
+  if(sdkSelected===i)cell.classList.add('selected');
+  if(sdkSelected>=0&&sdkPuzzle[Math.floor(sdkSelected/9)][sdkSelected%9]===v&&v)cell.classList.add('same');
+  if(v&&sdkSelected>=0){const sr=Math.floor(sdkSelected/9),sc=sdkSelected%9;if(r===sr||c===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(c/3)===Math.floor(sc/3)))cell.classList.add('same')}
  });
+}
+function selectSudokuCell(i){if(sdkPuzzle[Math.floor(i/9)][i%9]){sdkSelected=i;renderSudoku();return}sdkSelected=i;renderSudoku()}
+function enterSudokuNumber(n){
+ if(sdkSelected<0){document.getElementById('sudokuMessage').textContent='Choose an empty square first.';return}
+ const r=Math.floor(sdkSelected/9),c=sdkSelected%9;if(sdkGivens[r][c])return;
+ if(sdkNotes){const a=sdkPencil[sdkSelected],at=a.indexOf(n);if(at>=0)a.splice(at,1);else a.push(n);a.sort();}
+ else{sdkPuzzle[r][c]=n;sdkPencil[sdkSelected]=[]}
+ renderSudoku();document.getElementById('sudokuMessage').textContent=sdkNotes?'Pencil mark updated.':'Number placed.';
+}
+function eraseSudokuCell(){if(sdkSelected<0)return;const r=Math.floor(sdkSelected/9),c=sdkSelected%9;if(sdkGivens[r][c]){document.getElementById('sudokuMessage').textContent='You cannot erase a clue.';return}sdkPuzzle[r][c]=0;sdkPencil[sdkSelected]=[];renderSudoku()}
+function toggleSudokuNotes(){sdkNotes=!sdkNotes;const b=document.getElementById('sdkNotesBtn');b.textContent='✎ Notes: '+(sdkNotes?'on':'off');b.classList.toggle('active',sdkNotes);document.getElementById('sudokuMessage').textContent=sdkNotes?'Notes mode is on. (Use this as a pencil-mark reminder.)':'Notes mode is off.'}
+function checkSudoku(){
+ let wrong=0,empty=0,filled=0;
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++){const v=sdkPuzzle[r][c];if(!v)empty++;else{filled++;if(v!==sdkSolution[r][c])wrong++}}
  const msg=document.getElementById('sudokuMessage');
- if(!complete)msg.textContent='A few squares are still waiting for a number.';
- else if(correct)msg.textContent='Lovely. You solved it! ✨';
- else msg.textContent='Not quite yet. Have another look at the highlighted squares.';
+ if(wrong)msg.textContent=wrong+' number'+(wrong===1?' looks':'s look')+' incorrect. Keep going!';
+ else if(empty)msg.textContent='No mistakes so far. '+empty+' squares left.';
+ else msg.textContent='You solved it! Lovely work. ✨';
 }
-function resetSudoku(){
- document.querySelectorAll('#sudokuBoard .sdk-cell:not(.given)').forEach(cell=>{cell.value='';cell.classList.remove('correct','incorrect')});
- document.getElementById('sudokuMessage').textContent='Fresh start. You’ve got this.';
-}
-
-/* music: official Hozier YouTube audio, embedded on this page */
-const YOUTUBE_VIDEO_ID='fsu5ZZwzFyk';
-function toggleMusic(){
- const panel=document.getElementById('musicPanel');
- const fab=document.getElementById('musicFab');
- const opening=!panel.classList.contains('open');
- panel.classList.toggle('open',opening);
- panel.setAttribute('aria-hidden',String(!opening));
- fab.setAttribute('aria-expanded',String(opening));
- if(opening){
-  document.getElementById('musicFrame').innerHTML='<iframe class="music-frame" src="https://www.youtube-nocookie.com/embed/'+YOUTUBE_VIDEO_ID+'?autoplay=1&playsinline=1&rel=0" title="Hozier — Would That I" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
- }else{
-  document.getElementById('musicFrame').innerHTML='';
- }
-}
-function closeMusic(){
- document.getElementById('musicPanel').classList.remove('open');
- document.getElementById('musicPanel').setAttribute('aria-hidden','true');
- document.getElementById('musicFab').setAttribute('aria-expanded','false');
- document.getElementById('musicFrame').innerHTML='';
-}
+function resetSudoku(){sdkPuzzle=sdkSolution.map((row,r)=>row.map((v,c)=>sdkGivens[r][c]?v:0));sdkPencil=Array.from({length:81},()=>[]);sdkSelected=-1;renderSudoku();document.getElementById('sudokuMessage').textContent='Puzzle restarted. Take your time.'}
+function newSudoku(){sdkMakePuzzle();renderSudoku();document.getElementById('sudokuMessage').textContent='A fresh puzzle. Good luck!'}
+function changeSudokuDifficulty(level){sdkDifficulty=level;sdkMakePuzzle();renderSudoku();document.getElementById('sudokuMessage').textContent='New '+level+' puzzle ready.'}
+document.addEventListener('keydown',e=>{if(currentPanel!=='sudoku')return;if(/^[1-9]$/.test(e.key)){enterSudokuNumber(Number(e.key));}else if(e.key==='Backspace'||e.key==='Delete'){eraseSudokuCell()}else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const i=Math.max(0,Math.min(80,sdkSelected<0?0:sdkSelected+({ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key])));selectSudokuCell(i)}});
 
 const panels={
 about:`
